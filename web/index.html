@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f6f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)">
+<title>Voiceey</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23141413'/><path d='M9 13v6M13 10v12M17 7v18M21 11v10M25 14v4' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 13v6M10 9v14M15 5v22M20 10v12M25 13v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+    Voiceey
+  </div>
+  <div class="top-actions">
+    <span id="net" class="net" title="Internet connection on the host computer">
+      <i></i><span>…</span>
+    </span>
+    <button id="btn-phone" class="icon-btn" title="Open on your phone" aria-label="Open on your phone">
+      <svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg>
+    </button>
+    <button id="btn-langs" class="icon-btn" title="Languages" aria-label="Languages">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <nav id="chips" class="chips" aria-label="Your languages"></nav>
+
+  <section class="card">
+    <textarea id="text" dir="auto" rows="6" spellcheck="false" placeholder="Type something…"></textarea>
+
+    <div id="preview-wrap" class="preview-wrap" hidden>
+      <div class="preview-label">Will be read as <span class="muted">· tap a word for alternatives</span></div>
+      <div id="preview" class="preview" dir="auto"></div>
+    </div>
+
+    <div class="row between">
+      <label id="roman-row" class="switch" hidden>
+        <input type="checkbox" id="roman">
+        <span class="track"><span class="thumb"></span></span>
+        <span id="roman-label">Type in English letters</span>
+      </label>
+      <span id="count" class="muted small">0</span>
+    </div>
+  </section>
+
+  <section class="controls">
+    <div class="field">
+      <span class="field-label">Voice engine</span>
+      <div class="seg" role="radiogroup" id="engine">
+        <button data-engine="offline" role="radio">Offline</button>
+        <button data-engine="online" role="radio">Online</button>
+      </div>
+    </div>
+
+    <div class="field" id="voice-field" hidden>
+      <span class="field-label">Voice</span>
+      <select id="voice"></select>
+    </div>
+
+    <div class="field" id="variant-field" hidden>
+      <span class="field-label">Script</span>
+      <select id="variant"></select>
+    </div>
+
+    <div class="field">
+      <span class="field-label">Speed <b id="rate-val">1.0×</b></span>
+      <input type="range" id="rate" min="0.5" max="2" step="0.1" value="1">
+    </div>
+
+    <div id="hint" class="hint" hidden></div>
+  </section>
+
+  <button id="speak" class="speak">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+    <span>Speak</span>
+  </button>
+
+  <section id="player" class="player" hidden>
+    <audio id="audio" controls preload="auto"></audio>
+    <div class="row between small">
+      <span id="player-meta" class="muted"></span>
+      <a id="download" class="link" download>Download</a>
+    </div>
+  </section>
+
+  <section id="history-wrap" hidden>
+    <h2 class="section-title">Recent</h2>
+    <ul id="history" class="history"></ul>
+  </section>
+</main>
+
+<!-- Language manager -->
+<dialog id="dlg-langs" class="sheet">
+  <div class="sheet-head">
+    <h2>Languages</h2>
+    <button class="icon-btn" data-close aria-label="Close">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <input id="lang-search" type="search" placeholder="Search 1,100+ languages" autocomplete="off">
+  <div class="seg small-seg" id="lang-filter">
+    <button data-f="mine" class="on">Mine</button>
+    <button data-f="all">All</button>
+    <button data-f="offline">Offline</button>
+    <button data-f="online">Online</button>
+  </div>
+  <ul id="lang-list" class="lang-list"></ul>
+  <p class="muted small sheet-foot">
+    Offline packs are Meta MMS voices (~145&nbsp;MB each, non-commercial licence).
+    Online voices are Microsoft Edge voices and need internet.
+    <button id="btn-refresh" class="link">Refresh lists</button>
+  </p>
+</dialog>
+
+<!-- Phone / QR -->
+<dialog id="dlg-phone" class="sheet narrow">
+  <div class="sheet-head">
+    <h2>Open on your phone</h2>
+    <button class="icon-btn" data-close aria-label="Close">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <p class="muted small">Connect the phone to the same Wi-Fi, then scan or type:</p>
+  <div id="qr" class="qr"></div>
+  <div id="urls" class="urls"></div>
+</dialog>
+
+<!-- API key -->
+<dialog id="dlg-key" class="sheet narrow">
+  <form method="dialog" id="key-form">
+    <div class="sheet-head"><h2>API key</h2></div>
+    <p class="muted small">This server requires a key (set by VOICEEY_API_KEY on the host).</p>
+    <input id="key-input" type="password" placeholder="Enter key" autocomplete="off">
+    <button class="speak" style="margin-top:14px">Save</button>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
