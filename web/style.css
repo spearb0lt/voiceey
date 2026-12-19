@@ -95,7 +95,6 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
         background: var(--accent); color: var(--on-accent); border-radius: 5px; }
 .logo svg { width: 22px; height: 22px; }
 .wordmark { font-weight: 700; font-size: 21px; letter-spacing: -0.02em; text-transform: uppercase; }
-.caret { color: var(--accent-text); margin-left: 1px; }
 .top-actions { display: flex; align-items: center; gap: 4px; flex: none; }
 
 /* theme button shows the mode it switches to */
@@ -271,7 +270,6 @@ dialog::backdrop { background: rgb(6 11 20 / .66); }
               padding: 16px 0 12px; position: sticky; top: 0; background: var(--bg); }
 .sheet-head h2 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.01em;
                  text-transform: uppercase; }
-.sheet-head h2::after { content: "_"; color: var(--accent-text); }
 input[type=search], input[type=password] {
   width: 100%; border: 1.5px solid var(--line-strong); border-radius: 8px; padding: 12px 14px;
   background: var(--surface); outline: 0; font-size: 16px; }

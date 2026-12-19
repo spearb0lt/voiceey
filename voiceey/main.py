@@ -306,6 +306,16 @@ async def tts_get(text: str = Query(..., max_length=5000), lang: str = "hi",
                                 variant=variant, rate=rate, roman=roman))
 
 
+@app.middleware("http")
+async def _revalidate_ui(request: Request, call_next):
+    """Make browsers check for a newer page/style/script on every load, so
+    updates show up on the phone without clearing its cache."""
+    response = await call_next(request)
+    if not request.url.path.startswith("/api") and "cache-control" not in response.headers:
+        response.headers["Cache-Control"] = "no-cache"
+    return response
+
+
 @app.exception_handler(FileNotFoundError)
 async def _missing(_, exc):
     return JSONResponse({"detail": str(exc)}, status_code=409)
