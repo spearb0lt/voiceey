@@ -199,6 +199,13 @@ Example on Windows: `set VOICEEY_API_KEY=mysecret` and then `start.bat`.
 .venv/Scripts/python -m voiceey.cli refresh
 ```
 
+## Licence
+
+The Voiceey code is under the [MIT licence](LICENSE). The voice models and services
+it uses have their own terms: the offline MMS voices are CC-BY-NC 4.0, so they are for
+non-commercial use only, and the online voices and English-letter typing use
+Microsoft and Google services.
+
 ## Notes and limits
 
 - **Licences:** MMS-TTS models are CC-BY-NC 4.0, so they are for non-commercial use only.
