@@ -501,6 +501,22 @@ $("#key-form").addEventListener("submit", () => {
   init();
 });
 
+/* ---------- light / dark ---------- */
+function currentTheme() {
+  return document.documentElement.dataset.theme ||
+    (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+}
+function applyThemeColor() {
+  $("#theme-color").content = currentTheme() === "light" ? "#f6efe3" : "#0f1a2b";
+}
+$("#btn-theme").addEventListener("click", () => {
+  const t = currentTheme() === "light" ? "dark" : "light";
+  document.documentElement.dataset.theme = t;
+  store.set("theme", t);
+  applyThemeColor();
+});
+applyThemeColor();
+
 /* ---------- start ---------- */
 async function init() {
   await checkHealth();

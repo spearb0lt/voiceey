@@ -3,8 +3,13 @@
 ## Why this exists
 
 My grandfather fell and fractured his jaw, and he couldn't speak. He was
-communicating by typing on his phone or writing in a notebook. I wanted to
-give him a voice again: an app where he types and it speaks for him.
+communicating by typing on his phone or writing in a notebook, but I often
+couldn't understand his handwriting. He was already using his phone, so I
+thought: why not make it simpler, and let the phone speak for him?
+
+Lots of us type our own language in English letters, Hinglish-style, so
+Voiceey accepts that too. Type `aap kaise ho` and it says "आप कैसे हो" out loud.
+He types the way he's used to, and the app gives him a voice.
 
 I didn't have a budget for paid hosting, and free hosting tiers won't run
 voice models like these. I did have a spare low-end laptop at home, so I built
@@ -204,7 +209,8 @@ Example on Windows: `set VOICEEY_API_KEY=mysecret` and then `start.bat`.
 The Voiceey code is under the [MIT licence](LICENSE). The voice models and services
 it uses have their own terms: the offline MMS voices are CC-BY-NC 4.0, so they are for
 non-commercial use only, and the online voices and English-letter typing use
-Microsoft and Google services.
+Microsoft and Google services. The bundled fonts, Space Grotesk and JetBrains Mono, are
+under the SIL Open Font License 1.1; see `web/fonts/`.
 
 ## Notes and limits
 

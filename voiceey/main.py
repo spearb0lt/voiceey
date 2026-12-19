@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import asyncio
 import io
+import mimetypes
 import socket
 import threading
 import time
@@ -311,4 +312,5 @@ async def _missing(_, exc):
 
 
 # The web UI. Mounted last so /api and /docs take priority.
+mimetypes.add_type("font/woff2", ".woff2")
 app.mount("/", StaticFiles(directory=config.WEB_DIR, html=True), name="web")
